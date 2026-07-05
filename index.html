@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cash Rewards Giveaway — Enter for a Chance to Win $1,000</title>
+<style>
+  :root{
+    --green-deep:#0E3B2A;
+    --green:#178B57;
+    --mint:#3DDC84;
+    --gold:#F2B705;
+    --gold-light:#FFD84D;
+    --ink:#10231A;
+    --ink-soft:#5C6E64;
+    --paper:#FFFFFF;
+    --cream:#F8FAF6;
+    --line:#E1E9E2;
+    --radius:16px;
+    --display:'Space Grotesk', 'Inter', sans-serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans); background:var(--cream); color:var(--ink); line-height:1.55; overflow-x:hidden;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+  h1,h2,h3{font-family:var(--display); color:var(--green-deep); font-weight:700; letter-spacing:-0.01em;}
+
+  /* Notice bar */
+  .notice-bar{background:var(--green-deep); color:#CDEBD9; font-size:12px; text-align:center; padding:8px 16px;}
+  .notice-bar strong{color:var(--gold-light);}
+
+  header{background:var(--paper); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:50;}
+  .header-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 0;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:19px; color:var(--green-deep);}
+  .brand-mark{width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg, var(--mint), var(--green)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:16px;}
+  .header-cta{background:var(--green-deep); color:#fff; padding:10px 20px; border-radius:999px; font-weight:600; font-size:14px; transition:transform .2s ease;}
+  .header-cta:hover{transform:translateY(-2px);}
+
+  /* Hero */
+  .hero{position:relative; padding:70px 0 84px; background:
+      radial-gradient(ellipse at 18% 15%, rgba(61,220,132,.16), transparent 55%),
+      radial-gradient(ellipse at 85% 0%, rgba(242,183,5,.14), transparent 50%),
+      var(--cream); overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:52px; align-items:center;}
+
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; background:#E4F7EC; color:#116B41; padding:6px 14px; border-radius:999px; font-size:12.5px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; margin-bottom:22px; opacity:0; animation:fadeUp .7s ease forwards;}
+  .eyebrow-dot{width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 3px rgba(242,183,5,.25);}
+
+  .hero h1{font-size:44px; line-height:1.14; margin-bottom:18px; opacity:0; animation:fadeUp .7s ease .1s forwards;}
+  .hero h1 .money{background:linear-gradient(180deg, transparent 60%, var(--gold-light) 60%);}
+  .hero p.lede{font-size:17px; color:var(--ink-soft); max-width:500px; margin-bottom:30px; opacity:0; animation:fadeUp .7s ease .2s forwards;}
+
+  .hero-actions{opacity:0; animation:fadeUp .7s ease .3s forwards;}
+  .cta-primary{display:inline-flex; align-items:center; gap:10px; background:linear-gradient(135deg, var(--green), var(--green-deep)); color:#fff; padding:17px 30px; border-radius:14px; font-weight:700; font-size:16.5px; box-shadow:0 10px 24px rgba(14,59,42,.28); animation:pulseGlow 2.6s ease-in-out infinite;}
+  .cta-primary svg{transition:transform .25s ease;}
+  .cta-primary:hover svg{transform:translateX(4px);}
+  .cta-sub{display:block; margin-top:12px; font-size:12.5px; color:var(--ink-soft);}
+  @keyframes pulseGlow{0%,100%{box-shadow:0 10px 24px rgba(14,59,42,.28);} 50%{box-shadow:0 10px 30px rgba(242,183,5,.4);}}
+
+  .countdown{display:flex; gap:12px; margin-top:32px; opacity:0; animation:fadeUp .7s ease .4s forwards;}
+  .cd-box{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:10px 14px; text-align:center; min-width:64px; box-shadow:0 6px 16px rgba(14,59,42,.08);}
+  .cd-num{font-family:var(--display); font-size:22px; font-weight:700; color:var(--green-deep);}
+  .cd-label{font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);}
+
+  .hero-visual{position:relative; opacity:0; animation:fadeUp .8s ease .3s forwards;}
+  .reward-card{background:var(--paper); border-radius:22px; border:1px solid var(--line); box-shadow:0 24px 60px rgba(14,59,42,.16); padding:30px; position:relative; overflow:hidden;}
+  .reward-card::before{content:''; position:absolute; top:-40px; right:-40px; width:140px; height:140px; border-radius:50%; background:radial-gradient(circle, rgba(61,220,132,.25), transparent 70%);}
+  .reward-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; position:relative;}
+  .reward-label{font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); font-weight:700;}
+  .reward-badge{background:#FEF3D2; color:#8A6600; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px;}
+  .reward-amount{font-family:var(--display); font-size:52px; font-weight:700; color:var(--green-deep); position:relative;}
+  .reward-note{font-size:12.5px; color:var(--ink-soft); margin-bottom:22px;}
+  .progress-track{background:#EAF3EC; border-radius:999px; height:10px; overflow:hidden; margin-bottom:20px;}
+  .progress-fill{height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, var(--mint), var(--gold)); animation:fillBar 1.8s ease .6s forwards;}
+  @keyframes fillBar{to{width:83%;}}
+  .reward-steps{display:flex; flex-direction:column; gap:10px;}
+  .reward-step{display:flex; align-items:center; gap:10px; font-size:13.5px;}
+  .reward-step .chk{width:19px; height:19px; border-radius:50%; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0;}
+  .reward-step.pending .chk{background:#EAF3EC; color:transparent;}
+  .reward-step.pending{color:var(--ink-soft);}
+
+  .float-chip{position:absolute; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:10px 14px; box-shadow:0 12px 28px rgba(14,59,42,.12); font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:8px;}
+  .float-chip.one{top:-16px; right:-16px; animation:floaty 4.5s ease-in-out infinite;}
+  .float-chip.two{bottom:-18px; left:-22px; animation:floaty 5.5s ease-in-out infinite .4s;}
+  @keyframes floaty{0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);}}
+
+  /* Floating bills in background */
+  .bill{position:absolute; font-size:26px; opacity:.5; animation:drift 9s linear infinite;}
+  @keyframes drift{0%{transform:translateY(0) rotate(0deg); opacity:0;} 10%{opacity:.5;} 90%{opacity:.5;} 100%{transform:translateY(-540px) rotate(25deg); opacity:0;}}
+
+  @keyframes fadeUp{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);}}
+
+  .marquee-strip{background:var(--green-deep); padding:14px 0; overflow:hidden; white-space:nowrap;}
+  .marquee-track{display:inline-flex; gap:44px; animation:scrollX 24s linear infinite;}
+  .marquee-track span{color:#CDEBD9; font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:10px;}
+  .marquee-track span::after{content:'•'; color:var(--gold-light); margin-left:34px;}
+  @keyframes scrollX{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  section{padding:84px 0;}
+  .section-head{max-width:620px; margin:0 auto 50px; text-align:center;}
+  .section-eyebrow{font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;}
+  .section-head h2{font-size:30px; margin-bottom:14px;}
+  .section-head p{color:var(--ink-soft); font-size:15.5px;}
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  .steps-wrap{display:grid; grid-template-columns:repeat(3,1fr); position:relative;}
+  .steps-wrap::before{content:''; position:absolute; top:27px; left:12%; right:12%; height:2px; background:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px);}
+  .step-item{text-align:center; padding:0 20px; position:relative;}
+  .step-num{width:56px; height:56px; border-radius:50%; background:var(--paper); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; font-size:20px; color:var(--green-deep); margin:0 auto 20px; position:relative; z-index:2;}
+  .step-item h3{font-size:17px; margin-bottom:8px;}
+  .step-item p{font-size:14px; color:var(--ink-soft); max-width:240px; margin:0 auto;}
+
+  .rewards-panel{background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .rewards-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .reward-item{background:var(--cream); border:1px solid var(--line); border-radius:var(--radius); padding:26px; text-align:center; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;}
+  .reward-item:hover{transform:translateY(-6px); box-shadow:0 18px 36px rgba(14,59,42,.1); border-color:var(--mint);}
+  .reward-item .amt{font-family:var(--display); font-size:30px; font-weight:700; color:var(--green-deep); margin-bottom:6px;}
+  .reward-item p{font-size:13.5px; color:var(--ink-soft);}
+
+  .faq-list{max-width:740px; margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line); padding:22px 0; cursor:pointer;}
+  .faq-q{display:flex; justify-content:space-between; align-items:center; font-weight:600; font-size:15.5px; color:var(--green-deep);}
+  .faq-q .plus{width:24px; height:24px; border-radius:50%; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:transform .3s ease; font-size:14px; color:#8A6600;}
+  .faq-item.open .plus{transform:rotate(135deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease; font-size:14.5px; color:var(--ink-soft); line-height:1.65;}
+  .faq-item.open .faq-a{max-height:220px; padding-top:14px;}
+
+  .final-cta{background:linear-gradient(135deg, var(--green) 0%, var(--green-deep) 100%); color:#fff; text-align:center; position:relative; overflow:hidden;}
+  .final-cta::before{content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%, rgba(242,183,5,.24), transparent 60%);}
+  .final-cta .wrap{position:relative; z-index:1;}
+  .final-cta h2{color:#fff; font-size:32px; margin-bottom:16px;}
+  .final-cta p{color:#CDEBD9; max-width:500px; margin:0 auto 32px; font-size:15.5px;}
+  .cta-primary.light{background:linear-gradient(135deg, var(--gold), var(--gold-light)); color:var(--green-deep); box-shadow:0 10px 26px rgba(242,183,5,.4);}
+
+  footer{background:var(--cream); padding:44px 0 32px; border-top:1px solid var(--line);}
+  .footer-disclaimer{font-size:11.5px; color:var(--ink-soft); line-height:1.7; max-width:900px; margin:0 auto 22px;}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:12.5px; color:var(--ink-soft); padding-top:22px; border-top:1px solid var(--line);}
+  .footer-links{display:flex; gap:18px;}
+  .footer-links a:hover{color:var(--green-deep);}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+    .hero h1{font-size:32px;}
+    .rewards-grid{grid-template-columns:1fr;}
+    .steps-wrap{grid-template-columns:1fr; gap:34px;}
+    .steps-wrap::before{display:none;}
+    .header-cta{display:none;}
+    .countdown{flex-wrap:wrap;}
+    .footer-bottom{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="notice-bar"><span><strong>Promotional giveaway</strong> — no purchase necessary. Not affiliated with Cash App or Block, Inc. Full rules below.</span></div>
+
+  <header>
+    <div class="wrap header-inner">
+      <div class="brand"><div class="brand-mark">$</div>Cash App Rewards</div>
+      <a href="#" class="header-cta offer-link">Enter Now</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="bill" style="left:8%; animation-delay:0s;">💵</span>
+    <span class="bill" style="left:22%; animation-delay:2s;">💰</span>
+    <span class="bill" style="left:70%; animation-delay:1s;">💵</span>
+    <span class="bill" style="left:85%; animation-delay:3.5s;">🪙</span>
+
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Open giveaway · U.S. residents 18+</div>
+        <h1>Enter for your chance to win <span class="money">$1,000 in cash rewards.</span></h1>
+        <p class="lede">One quick, free entry is all it takes. Answer a few short questions and you're in the running for this round's $1,000 cash reward drawing — no purchase required.</p>
+        <div class="hero-actions">
+          <a href="#" class="cta-primary offer-link">
+            Enter the Giveaway
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <span class="cta-sub">Free entry · ~60 seconds · No purchase necessary</span>
+        </div>
+        <div class="countdown">
+          <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-label">Days</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-hours">--</div><div class="cd-label">Hours</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-mins">--</div><div class="cd-label">Mins</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-secs">--</div><div class="cd-label">Secs</div></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="reward-card">
+          <div class="reward-top">
+            <div class="reward-label">This round's prize</div>
+            <div class="reward-badge">Live drawing</div>
+          </div>
+          <div class="reward-amount">$1,000</div>
+          <div class="reward-note">Awarded to one eligible entrant this round*</div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="reward-steps">
+            <div class="reward-step"><div class="chk">✓</div> Confirm eligibility</div>
+            <div class="reward-step"><div class="chk">✓</div> Submit free entry</div>
+            <div class="reward-step pending"><div class="chk"></div> Winner selected — pending</div>
+          </div>
+        </div>
+        <div class="float-chip one">🎉 8,300+ entries this round</div>
+        <div class="float-chip two">⏱ Entry takes ~60 sec</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>No purchase necessary</span><span>Free entry</span><span>18+ US residents</span><span>One winner per round</span>
+      <span>No purchase necessary</span><span>Free entry</span><span>18+ US residents</span><span>One winner per round</span>
+    </div>
+  </div>
+
+  <section id="enter">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">How it works</div>
+        <h2>Three steps to enter</h2>
+        <p>Entry is free and takes about a minute. Winners are chosen from eligible entries after each round closes.</p>
+      </div>
+      <div class="steps-wrap">
+        <div class="step-item reveal">
+          <div class="step-num">1</div>
+          <h3>Confirm you qualify</h3>
+          <p>Quick check that you're 18+ and a U.S. resident.</p>
+        </div>
+        <div class="step-item reveal">
+          <div class="step-num">2</div>
+          <h3>Submit your entry</h3>
+          <p>A short form — that's the entire entry process.</p>
+        </div>
+        <div class="step-item reveal">
+          <div class="step-num">3</div>
+          <h3>Wait for the drawing</h3>
+          <p>One entrant is selected at random after the round closes.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:50px;">
+        <a href="#" class="cta-primary offer-link">
+          Enter Free Now
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rewards-panel">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Past rounds</div>
+        <h2>Recent giveaway rounds</h2>
+        <p>Illustrative examples of past rounds. Amounts and winners vary each round.</p>
+      </div>
+      <div class="rewards-grid">
+        <div class="reward-item reveal"><div class="amt">$1,000</div><p>Round #114 — one winner selected from eligible entries</p></div>
+        <div class="reward-item reveal"><div class="amt">$500</div><p>Round #113 — one winner selected from eligible entries</p></div>
+        <div class="reward-item reveal"><div class="amt">$1,000</div><p>Round #112 — one winner selected from eligible entries</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Questions</div>
+        <h2>Frequently asked</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <div class="faq-q">Is this run by Cash App? <span class="plus">+</span></div>
+          <div class="faq-a">No. Cash App Rewards is an independent promotional giveaway. We are not affiliated with, endorsed by, or sponsored by Cash App, Block, Inc., or any payment company. "Cash rewards" refers to the cash prize itself, not a Cash App product.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-q">Am I guaranteed to win $1,000? <span class="plus">+</span></div>
+          <div class="faq-a">No. Entering gives you a chance to be selected in the drawing — it does not guarantee a prize. One eligible entrant is chosen at random per round, and odds depend on the total number of entries.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-q">Does entering cost anything? <span class="plus">+</span></div>
+          <div class="faq-a">No purchase is necessary to enter or win. Entry only requires completing the short qualification form.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-q">Who can enter? <span class="plus">+</span></div>
+          <div class="faq-a">Entrants must be 18 or older and a legal resident of the United States. Full eligibility terms are available in the official rules.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <h2>This round's drawing is open now</h2>
+      <p>Free entry, takes about a minute, no purchase necessary.</p>
+      <a href="#" class="cta-primary light offer-link">
+        Enter the Giveaway
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p class="footer-disclaimer">
+        NO PURCHASE NECESSARY TO ENTER OR WIN. Cash App Rewards is an independently operated promotional giveaway and is not affiliated with, endorsed by, or sponsored by Cash App, Block, Inc., or any bank or payment provider. Open to legal residents of the U.S., 18 years or older. Odds of winning depend on the number of eligible entries received. Prize amounts, rounds, and dates shown are illustrative and subject to change. Void where prohibited. See official rules for full eligibility requirements, entry periods, and prize details.
+      </p>
+      <div class="footer-bottom">
+        <span>© 2026 Cash App Rewards.</span>
+        <div class="footer-links"><a href="#">Official Rules</a><a href="#">Privacy</a><a href="#">Contact</a></div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Pass through tracking params to the offer link
+  const OFFER_BASE = "https://pinpoint710086024.o18a.com/c?o=21893297&m=25370&a=720461";
+  function buildOfferUrl(){
+    const params = new URLSearchParams(window.location.search);
+    const clickId = params.get('click_id') || params.get('clickid') || params.get('aff_click_id') || params.get('cid') || '';
+    const subId = params.get('sub_aff_id') || params.get('subid') || params.get('sub1') || '';
+    return OFFER_BASE + "&aff_click_id=" + encodeURIComponent(clickId) + "&sub_aff_id=" + encodeURIComponent(subId);
+  }
+  document.querySelectorAll('.offer-link').forEach(el => { el.href = buildOfferUrl(); });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Countdown timer to next midnight (round closes tonight)
+  function updateCountdown(){
+    const now = new Date();
+    const end = new Date();
+    end.setHours(24,0,0,0);
+    const diff = Math.max(0, end - now);
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent = '0';
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
